@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  web1:
+    build: .
+    container_name: web1
+
+  web2:
+    build: .
+    container_name: web2
+
+  web3:
+    build: .
+    container_name: web3
+
+  balanceador:
+    image: nginx:latest
+    container_name: balanceador
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - web1
+      - web2
+      - web3
